@@ -145,19 +145,23 @@ tbody th { font-weight: 600; }
 #levels select {font:inherit;padding:.2rem}
 #levels input {vertical-align:middle;accent-color:var(--accent)}
 #spectrum {display:block;width:100%;height:310px;margin-top:1rem}
-.hero-inner{display:block}</style>
+.hero-inner{display:block}#lesson-1214 .equations {font:1.12rem/1.9 "Cambria Math",serif;white-space:nowrap}
+#well-canvas,#he-canvas {display:block;width:100%;height:220px;margin-top:.8rem}
+#lesson-1214 button,#lesson-1214 select {font:inherit;color:var(--ink)}
+#lesson-1214 meter {width:5rem}
+</style>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
   <header class="hero">
     <div class="wrap hero-top">
-      <strong>课堂笔记 · 12.01 / 12.03 / 12.07 / 12.10</strong>
+      <strong>课堂笔记 · 12.01 / 12.03 / 12.07 / 12.10 / 12.14</strong>
       
     </div>
     <div class="wrap hero-inner">
       <div class="hero-text">
         <h1>量子力学I板书</h1>
-<p><a href="#lesson-1201">12.01　自旋关联与密度算符</a><br><a href="#lesson-1203">12.03　全同粒子与角动量耦合</a><br><a href="#lesson-1207">12.07　定态微扰论</a><br><a href="#lesson-1210">12.10　精细结构与弱磁场</a></p>
+<p><a href="#lesson-1201">12.01　自旋关联与密度算符</a><br><a href="#lesson-1203">12.03　全同粒子与角动量耦合</a><br><a href="#lesson-1207">12.07　定态微扰论</a><br><a href="#lesson-1210">12.10　精细结构与弱磁场</a><br><a href="#lesson-1214">12.14　弱场塞曼效应与变分法</a></p>
 </div>
       
     </div>
@@ -195,7 +199,11 @@ tbody th { font-weight: 600; }
 <li><a href="#weak-zeeman">弱磁场与塞曼分裂</a></li>
 </ul><ul>
       </ul>
-    </nav>
+    <strong>12.14</strong><ul><li><a href="#zeeman-cg">从耦合基求弱场塞曼能移</a></li>
+<li><a href="#variational-principle">变分原理与无限深势阱</a></li>
+<li><a href="#variational-hydrogen">氢原子的指数与高斯试探态</a></li>
+<li><a href="#variational-helium">氦原子与有效核电荷</a></li></ul>
+</nav>
 
     <article class="article" aria-label="板书笔记">
       <section class="lesson" id="lesson-1201"><header class="lesson-banner"><p class="lesson-date">12.01</p><h2>自旋关联与密度算符</h2></header><section class="chapter" id="correlation">
@@ -757,6 +765,113 @@ tbody th { font-weight: 600; }
 })();
 </script>
 
+<section class="lesson" id="lesson-1214"><header class="lesson-banner"><p class="lesson-date">12.14</p><h2>弱场塞曼效应与变分法</h2><p>先用角动量耦合算出弱磁场下的能移，再用试探波函数估计无限深势阱、氢原子和氦原子的基态能量。</p></header>
+<section class="chapter" id="zeeman-cg"><header><h3>从耦合基求弱场塞曼能移</h3></header>
+<p>把精细结构能量 E<sub>nj</sub> 当作起点，磁场沿 z 轴。电子电荷是 −e，玻尔磁子 μ<sub>B</sub> = eℏ/(2mₑ)，电子自旋因子 gₑ ≈ 2。</p>
+<div class="equations" tabindex="0">W = −B(μ<sub>Lz</sub> + μ<sub>Sz</sub>) = (μ<sub>B</sub>B/ℏ)[L<sub>z</sub> + gₑS<sub>z</sub>]<br>= (μ<sub>B</sub>B/ℏ)[J<sub>z</sub> + (gₑ − 1)S<sub>z</sub>]</div>
+<p>W 与 L²、S²、J<sub>z</sub> 对易，所以同一 n、j 的简并空间用 ℓ、mⱼ 区分即可。它一般会耦合不同 j，取弱场近似才可用固定 j 态的期望值求一阶修正。<a href="#weak-zeeman">回看上一讲的能级交互图</a></p>
+<p>在 |ℓ,m<sub>ℓ</sub>,m<sub>s</sub>⟩ 基底，S<sub>z</sub> 很容易作用。固定 m = mⱼ，由于 m = m<sub>ℓ</sub> + m<sub>s</sub>，且 m<sub>s</sub> 只有 ±½，只需考虑两种组合。</p>
+<div class="equations" tabindex="0">|e₁⟩ = |ℓ,m−½,+½⟩，　|e₂⟩ = |ℓ,m+½,−½⟩<br>|j,m⟩ = C₁|e₁⟩ + C₂|e₂⟩<br>J² = L² + S² + 2L<sub>z</sub>S<sub>z</sub> + L₊S₋ + L₋S₊</div>
+<p>对角项来自 L²、S²、2L<sub>z</sub>S<sub>z</sub>。例如第一项为 ℓ(ℓ+1)+¾+2(m−½)(½) = ℓ(ℓ+1)+m+¼。非对角项来自一个角动量升一级、另一个降一级。令 d = ℓ(ℓ+1)+¼，q = √[(ℓ+m+½)(ℓ−m+½)]。</p>
+<div class="equations" tabindex="0"><math display="block"><mrow><msup><mi>J</mi><mn>2</mn></msup><mo>/</mo><msup><mi>ℏ</mi><mn>2</mn></msup><mo>=</mo><mo>(</mo><mtable><mtr><mtd><mi>d</mi><mo>+</mo><mi>m</mi></mtd><mtd><mi>q</mi></mtd></mtr><mtr><mtd><mi>q</mi></mtd><mtd><mi>d</mi><mo>−</mo><mi>m</mi></mtd></mtr></mtable><mo>)</mo></mrow></math></div>
+<p>解矩阵本征值 j(j+1)，记 A = ℓ+m+½、D = ℓ−m+½。两支的归一化系数为下式。照片 285 的系数分子按归一化补上根号，减支由正交性补全。若 |m| = ℓ+½，只有一个允许的基矢，直接取该态。</p>
+<div class="equations" tabindex="0">j = ℓ+½：　(C₁,C₂) = (√A,√D)/√(2ℓ+1)<br>j = ℓ−½：　(C₁,C₂) = (−√D,√A)/√(2ℓ+1)</div>
+<p>测量自旋向上和向下的概率分别是 |C₁|²、|C₂|²。因为 S<sub>z</sub>|j,m⟩ = (ℏ/2)(C₁|e₁⟩ − C₂|e₂⟩)，其平均值只需要两概率之差。板书提到的维格纳–埃卡特定理也可用来解释结果为何正比于 m。</p>
+<div class="equations" tabindex="0">⟨S<sub>z</sub>⟩ = (ℏ/2)(|C₁|² − |C₂|²) = ±ℏm/(2ℓ+1)<br>ΔE = μ<sub>B</sub>B m[1 ± (gₑ−1)/(2ℓ+1)]</div>
+<p>符号对应 j = ℓ±½。n = 2 的八个态分成 2s₁/₂（两态）、2p₁/₂（两态）、2p₃/₂（四态）。前两组零场能量相同，但 ℓ 不同，W 不会混合它们。取 gₑ = 2，三种斜率因子分别为 2、2/3、4/3。</p>
+<div class="supplement" id="cg-demo"><label>轨道 <select id="cg-group"><option value="0">2s₁/₂</option><option value="1">2p₁/₂</option><option value="2" selected>2p₃/₂</option></select></label> <label>mⱼ <select id="cg-m"></select></label><p>向上 <meter id="cg-up" min="0" max="1"></meter>　向下 <meter id="cg-down" min="0" max="1"></meter></p><p id="cg-result" aria-live="polite"></p></div></section>
+<section class="chapter" id="variational-principle"><header><h3>变分原理与无限深势阱</h3></header>
+<p>设 H 的基态能量为 E₀。把归一化试探态展开成能量本征态 ψ = Σ cₖφₖ，则各能量以概率 |cₖ|² 加权。每项能量都至少为 E₀，因此平均能量给出基态能量的上界。</p>
+<div class="equations" tabindex="0">⟨H⟩ − E₀ = Σ |cₖ|²(Eₖ − E₀) ≥ 0<br>未归一化时，能量泛函为 ⟨ψ|H|ψ⟩/⟨ψ|ψ⟩。</div>
+<p>在 0 &lt; x &lt; a 的无限深势阱里，取两端为零的抛物线试探态 ψ = √(30/a⁵)x(a−x)，阱外为零。因为 ∫₀ᵃx²(a−x)²dx = a⁵/30，归一化系数如上。动能积分可分部积分为 (ℏ²/2m)∫₀ᵃ|ψ′|²dx。</p>
+<div class="equations" tabindex="0">⟨H⟩ = 5ℏ²/(ma²) = (10/π²) E₀，　E₀ = π²ℏ²/(2ma²)</div>
+<p>现在令 t = |2x/a−1|，试探族写成 ψ = N(1−t²ᵞ)，与板书的 A(γ)[(a/2)²ᵞ−|x−a/2|²ᵞ] 等价。γ = 1 就是抛物线。板书采用 γ &gt; ½，若只要求动能积分有限，可放宽到 γ &gt; ¼，下面的最优值落在两者共同范围。</p>
+<div class="equations" tabindex="0">N⁻² = a[1−2/(2γ+1)+1/(4γ+1)]<br>∫₀ᵃ|ψ′|²dx = (16γ² N²/a)/(4γ−1)<br>⟨H⟩ = (ℏ²/ma²)(8γ²+6γ+1)/(4γ−1)<br>γ* = (1+√6)/4 ≈ 0.8624，　⟨H⟩<sub>min</sub>/E₀ = (5+2√6)/π² ≈ 1.00298</div>
+<p>对能量求导并取允许区间内的驻点。抛物线高约 1.32%，优化后高约 0.30%。</p>
+<div class="supplement"><label>形状参数 γ <input id="well-gamma" type="range" min=".51" max="1.65" step=".001" value="1"></label> <button id="well-best" type="button">取最优值</button><canvas id="well-canvas" role="img" aria-label="试探波函数与精确基态波函数"></canvas><p id="well-result" aria-live="polite"></p></div></section>
+<section class="chapter" id="variational-hydrogen"><header><h3>氢原子的指数与高斯试探态</h3></header>
+<p>用 ρ = r/a₀ 把长度无量纲化。空间径向因子 R 的归一化使用 r²dr，约化径向函数 u = rR 的归一化使用 dr。指数形状 exp(−ρ) 恰好给出氢的 1s 基态，能量约 −13.6 eV。板书的高斯形状对应下面的补充计算。</p>
+<p>取归一化三维波函数 ψ = (2β/π)³⁄⁴ a₀⁻³⁄² exp(−βρ²)，让 β 控制宽度。以 Eₕ = ℏ²/(mₑa₀²) 为单位，用径向积分得到</p>
+<div class="equations" tabindex="0">⟨T⟩/Eₕ = 3β/2，　⟨V⟩/Eₕ = −2√(2β/π)<br>β* = 8/(9π)，　⟨H⟩<sub>min</sub> = −4Eₕ/(3π) = [8/(3π)] E₀ ≈ 0.849 E₀</div>
+<p>E₀ 为负，所以 0.849E₀ 约为 −11.55 eV，仍高于精确基态。波函数压得太窄会增加动能，放得太宽又会削弱库仑吸引。</p></section>
+<section class="chapter" id="variational-helium"><header><h3>氦原子与有效核电荷</h3></header>
+<p>记 κ = e²/(4πε₀)、r₁₂ = |r⃗₁−r⃗₂|。取固定的真实核电荷 Z = 2。哈密顿量含两个电子的动能、各自的核吸引，以及电子间排斥。</p>
+<div class="equations" tabindex="0">H = (p₁²+p₂²)/(2mₑ) − Zκ(1/r₁+1/r₂) + κ/r₁₂<br>ψ<sub>λ</sub>(r⃗₁,r⃗₂) = [λ³/(πa₀³)] exp[−λ(r₁+r₂)/a₀]</div>
+<p>试探态是两个电荷参数为 λ 的 1s 轨道的乘积。空间部分对称，配上反对称的自旋单态。每个电子的 ⟨1/r⟩ = λ/a₀。排斥项积分的角平均给出 1/max(r₁,r₂)，将径向积分按 r₁ 大小拆成两部分，可得 ⟨1/r₁₂⟩ = 5λ/(8a₀)。令 E₀ = −κ/(2a₀) 为氢原子基态能量。</p>
+<div class="equations" tabindex="0">⟨κ/r₁₂⟩ = −(5λ/4)E₀<br>⟨H⟩ = 2λ²E₀ + 2(λ−Z)κλ/a₀ − (5λ/4)E₀<br>= E₀[(4Z−5/4)λ − 2λ²]</div>
+<p>第一项是两个电荷 λ 的类氢能量，第二项把吸引改回真实 Z，第三项是电子排斥。直接取 λ = Z = 2 得 −74.8 eV。优化后 λ* = Z−5/16 = 27/16，得到约 −77.5 eV。由于 E₀ 为负，括号内的二次式取最大时能量才最低。λ 小于 Z 表示试探轨道因电子间屏蔽而变宽。</p>
+<div class="supplement"><label>有效核电荷 λ <input id="he-charge" type="range" min=".75" max="2.5" step=".0025" value="2"></label> <button id="he-best" type="button">取最优值</button><canvas id="he-canvas" role="img" aria-label="氦原子试探能量随有效核电荷变化"></canvas><p id="he-result" aria-live="polite"></p></div></section>
+</section><script>
+(() => {
+  const get = id => document.getElementById(id);
+  const group = get('cg-group'), magnetic = get('cg-m');
+  function spin() {
+    const [l,j,sign] = [[0,.5,1],[1,.5,-1],[1,1.5,1]][Number(group.value)];
+    const m = Number(magnetic.value);
+    const up = .5 + sign*m/(2*l+1);
+    get('cg-up').value = up;
+    get('cg-down').value = 1-up;
+    get('cg-result').textContent = '向上 '+(100*up).toFixed(1)+'%，向下 '+(100*(1-up)).toFixed(1)+'%，⟨S_z⟩/ℏ = '+(up-.5).toFixed(3)+'，ΔE/(μ_B B) = '+(m+up-.5).toFixed(3);
+  }
+  function chooseOrbit() {
+    const j = Number(group.value) === 2 ? 1.5 : .5;
+    magnetic.replaceChildren(...Array.from({length:2*j+1},(_,i)=>new Option(String(i-j),String(i-j))));
+    magnetic.value = '0.5';
+    spin();
+  }
+  group.addEventListener('change',chooseOrbit);
+  magnetic.addEventListener('change',spin);
+  chooseOrbit();
+  function plot(id,xMin,xMax,yMin,yMax,xLabel,yLabel,curves,dot) {
+    const c = get(id), width = c.clientWidth, height = 220, dpr = devicePixelRatio || 1;
+    if (width < 90) return;
+    c.width = width*dpr;
+    c.height = height*dpr;
+    const ctx = c.getContext('2d');
+    ctx.scale(dpr,dpr);
+    const x = v => 48 + (width-62)*(v-xMin)/(xMax-xMin);
+    const y = v => 181 - 150*(v-yMin)/(yMax-yMin);
+    ctx.font = '12px system-ui';
+    ctx.fillStyle = '#35534a';
+    ctx.fillText(yLabel,4,17);
+    for (let i=0;i<=4;i++) {
+      const t=i/4, v=yMin+t*(yMax-yMin), u=xMin+t*(xMax-xMin);
+      ctx.fillStyle='#d5e2da';ctx.fillRect(48,y(v),width-62,1);
+      ctx.fillStyle='#35534a';ctx.fillText(v.toFixed(1),3,y(v)+4);
+      ctx.fillText(u.toFixed(2),x(u)-12,197);
+    }
+    ctx.fillText(xLabel,width-55,216);
+    for(const [f,color] of curves) {
+      ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=2;
+      for(let i=0;i<=120;i++){
+        const u=xMin+(xMax-xMin)*i/120;
+        if(i===0) ctx.moveTo(x(u),y(f(u))); else ctx.lineTo(x(u),y(f(u)));
+      }
+      ctx.stroke();
+    }
+    if(dot){
+      ctx.beginPath();ctx.fillStyle='#ae5327';ctx.arc(x(dot[0]),y(dot[1]),5,0,2*Math.PI);ctx.fill();
+    }
+  }
+  const gamma = get('well-gamma'), charge = get('he-charge');
+  const optimum = (1+Math.sqrt(6))/4;
+  const heEnergy = z => -13.605693*(6.75*z-2*z*z);
+  function draw() {
+    const g = Number(gamma.value), z = Number(charge.value);
+    const scale = 1/Math.sqrt(1-2/(2*g+1)+1/(4*g+1));
+    const ratio = 2*(8*g*g+6*g+1)/(Math.PI**2*(4*g-1));
+    plot('well-canvas',0,1,0,1.65,'x/a','√a ψ',[[u=>Math.SQRT2*Math.sin(Math.PI*u),'#757f91'],[u=>scale*(1-Math.abs(2*u-1)**(2*g)),'#087052']]);
+    get('well-result').textContent = '绿线为试探态，灰线为精确态。γ = '+g.toFixed(3)+'，试探能量 / 精确能量 = '+ratio.toFixed(5)+'。';
+    plot('he-canvas',.75,2.5,-80,-49,'λ','能量 / eV',[[heEnergy,'#087052']],[z,heEnergy(z)]);
+    get('he-result').textContent = 'λ = '+z.toFixed(4)+'，试探能量 = '+heEnergy(z).toFixed(2)+' eV。';
+  }
+  for(const slider of [gamma,charge]) slider.addEventListener('input',draw);
+  get('well-best').addEventListener('click',()=>{ gamma.value = optimum; draw(); });
+  get('he-best').addEventListener('click',()=>{ charge.value = 27/16; draw(); });
+  addEventListener('resize',draw);
+  draw();
+})();
+</script>
 </article>
   </main>
   <footer class="wrap footer"><a href="#top">返回页首</a></footer>
