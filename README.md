@@ -2,13 +2,15 @@
 
 这份离线网页收录了 9 月 28 日至 12 月 14 日的课堂笔记，共 58 个讲解小节、5 次作业、30 道题。正文按授课顺序排列，目录按教材章节编排，方便从课本跳到课堂推导和相关习题。
 
-## 打开网页
+## [在线阅读量子力学 I](https://akina-creat.github.io/Quantum_Physics/)
 
-1. 登录有权访问本仓库的 GitHub 账号，点击 **Code → Download ZIP**，解压整个文件夹。
+也可以下载到本地离线阅读。
+
+1. 点击 **Code → Download ZIP**，解压整个文件夹。
 2. 用 Chrome、Edge 或 Firefox 打开解压后的 [index.html](index.html)。
 3. 保留同级的 [作业图](作业图/) 和 [assets](assets/) 文件夹，确保题图、解答和 PDF 都能打开。
 
-无需安装依赖或启动服务器。仓库为私密状态，原 GitHub Pages 公开网址已停用。
+无需安装依赖或启动服务器。
 
 ## 如何查阅
 
